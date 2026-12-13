@@ -1,5 +1,10 @@
 const viewport = document.querySelector(".publication-pages");
-const groups = Array.from(viewport.querySelectorAll(".publication-list"));
+const groups = Array.from(viewport.querySelectorAll(".publication-list:not([data-selected-list])"));
+const viewSelector = document.querySelector(".publication-view");
+const viewButtons = viewSelector?.querySelectorAll("[data-publication-view]");
+const selectedGroup = viewport.querySelector("[data-selected-list]");
+const publicationsByPage = groups.map(group => Array.from(group.querySelectorAll(".publication")));
+const selectedPublications = viewport.querySelectorAll("[data-selected-publication]");
 const explainers = viewport.querySelectorAll(".publication-explainer");
 const explainerDialog = document.querySelector("#explainer-dialog");
 const explainerTitle = explainerDialog.querySelector("#explainer-title");
@@ -9,6 +14,7 @@ const controls = document.querySelectorAll("[data-publication-controls]");
 const header = document.querySelector("header");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let currentPage = 0;
+let selectedOnly = false;
 let slideAnimation;
 let citationToastTimer;
 
@@ -67,8 +73,9 @@ window.addEventListener("hashchange", () => {
 });
 
 function updatePagination() {
-  groups.forEach((group, index) => { group.hidden = index !== currentPage; });
+  groups.forEach((group, index) => { group.hidden = selectedOnly || index !== currentPage; });
   for (const control of controls) {
+    control.hidden = selectedOnly || groups.length < 2;
     control.querySelector("[data-page-status]").textContent = `Page ${currentPage + 1} of ${groups.length}`;
     for (const button of control.querySelectorAll("[data-step]")) {
       const destination = currentPage + Number(button.dataset.step);
@@ -77,9 +84,27 @@ function updatePagination() {
   }
 }
 
+function showPublicationView(showSelected) {
+  if (selectedOnly === showSelected) return;
+  selectedOnly = showSelected;
+  slideAnimation?.cancel();
+  currentPage = 0;
+  selectedGroup.hidden = !selectedOnly;
+  if (selectedOnly) {
+    selectedGroup.append(...selectedPublications);
+  } else {
+    publicationsByPage.forEach((publications, page) => groups[page].append(...publications));
+  }
+  for (const button of viewButtons) {
+    button.setAttribute("aria-pressed", String((button.dataset.publicationView === "selected") === selectedOnly));
+  }
+  viewport.tabIndex = selectedOnly ? -1 : 0;
+  updatePagination();
+}
+
 function turnPage(step) {
   const destination = currentPage + step;
-  if (destination < 0 || destination >= groups.length) return false;
+  if (selectedOnly || destination < 0 || destination >= groups.length) return false;
   const wasInsideGroup = groups[currentPage].contains(document.activeElement);
   currentPage = destination;
   updatePagination();
@@ -106,7 +131,6 @@ function turnPage(step) {
 if (groups.length > 1) {
   updatePagination();
   for (const control of controls) {
-    control.hidden = false;
     for (const button of control.querySelectorAll("[data-step]")) {
       button.addEventListener("click", () => turnPage(Number(button.dataset.step)));
     }
@@ -118,5 +142,12 @@ if (groups.length > 1) {
     event.preventDefault();
     turnPage(event.key === "ArrowLeft" ? -1 : 1);
   });
+}
 
+if (viewSelector && selectedGroup && selectedPublications.length) {
+  for (const button of viewButtons) {
+    button.addEventListener("click", () => showPublicationView(button.dataset.publicationView === "selected"));
+  }
+  showPublicationView(true);
+  viewSelector.hidden = false;
 }

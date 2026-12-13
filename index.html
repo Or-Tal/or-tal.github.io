@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Or Tal — PhD student at the Hebrew University and full-time Research Assistant at Meta FAIR, working on controllable generation and multimodal world models.">
 <title>Or Tal — Multimodal Research</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=publications-view">
 
 </head>
 <body>
@@ -20,6 +20,10 @@
 
 <section id="publications" class="section publications-section" aria-labelledby="publications-title">
   <div class="section-head publications-head"><h1 id="publications-title" class="eyebrow">Publications</h1></div>
+  <div class="publication-view" role="group" aria-label="Publication view" hidden>
+    <button type="button" data-publication-view="selected" aria-pressed="false" aria-controls="publication-pages">Selected Publications</button>
+    <button type="button" data-publication-view="all" aria-pressed="true" aria-controls="publication-pages">All Publications</button>
+  </div>
   <p class="publication-note">* Equal contribution</p>
 <div class="publication-controls" data-publication-controls hidden>
   <button type="button" data-step="-1" aria-controls="publication-pages" aria-label="Previous publication page">← Previous</button>
@@ -27,8 +31,9 @@
   <button type="button" data-step="1" aria-controls="publication-pages" aria-label="Next publication page">Next →</button>
 </div>
 <div id="publication-pages" class="publication-pages" role="group" aria-label="Publication pages">
+<div class="publication-list" data-selected-list hidden></div>
 <div class="publication-list">
-<article class="publication">
+<article class="publication" data-selected-publication>
   <div class="publication-content"><h3 class="publication-title">Predicting Sight and Sound for Audio-Visual Perception, World Modeling and Intuitive Physics</h3>
     <p class="publication-keywords"><span>Keywords</span> Representation learning · JEPA · World modeling · Cross-modal evaluation</p>
     <p class="publication-meta"><strong>Authors:</strong> Angel Villar-Corrales*, Phillip Rust*, <span class="publication-author">Or Tal</span>*, Revant Teotia*, Dongyan Lin, Jiaang Li, Mahi Luthra, Yosuke Higuchi, Jiayi Shen, Tom Fizycki, Charles-Éric Saint-James, Surya Parimi, Balázs Kégl, Emmanuel Dupoux, Juan Pino<br>Under Review</p>
@@ -46,7 +51,7 @@
     <details class="publication-abstract"><summary>Abstract</summary><p>JEP-AV uses a single transformer to learn time-aligned representations of video and audio through prediction. The paper uses those representations to train and compare autoregressive and diffusion world models. It introduces IntPhys-X to test reasoning about physical events from sight and sound, and AVNav-Bench to test planning toward image or sound goals. JEP-AV performs strongly on audio and audiovisual recognition, while even the best models fall well short of human performance on IntPhys-X. <a href="https://arxiv.org/abs/2611.37579v1">Read the full abstract on arXiv</a>.</p></details>
   </div>
 </article>
-<article class="publication">
+<article class="publication" data-selected-publication>
   <div class="publication-content"><h3 class="publication-title">DeFormer: Latent-based music source separation beyond four stems</h3>
     <p class="publication-keywords"><span>Keywords</span> Music source separation · Latent generative modeling · 12-stem synthesis · Sparse sources</p>
     <p class="publication-meta"><strong>Authors:</strong> <span class="publication-author">Or Tal</span>, Yossi Adi<br>Under Review</p>
@@ -63,7 +68,7 @@
     </div>
   </div>
 </article>
-<article class="publication">
+<article class="publication" data-selected-publication>
   <div class="publication-content"><h3 class="publication-title">Auto-Regressive vs Flow-Matching: a Comparative Study of Modeling Paradigms for Text-to-Music Generation</h3>
     <p class="publication-keywords"><span>Keywords</span> Text-to-music generation · Autoregressive models · Flow matching · Comparative evaluation</p>
     <p class="publication-meta"><strong>Authors:</strong> <span class="publication-author">Or Tal</span>, Felix Kreuk, Yossi Adi<br><strong>Venue:</strong> TMLR 2025 · <span class="publication-honor">Journal-to-Conference: ICLR 2026</span></p>
@@ -121,7 +126,7 @@
     <details class="publication-abstract"><summary>Abstract</summary><p>This study introduces a refined approach to Text-to-Speech (TTS) generation that significantly enhances sampling stability across languages, with a particular focus on Hebrew. By leveraging discrete semantic units with higher phonetic correlation obtained from a self-supervised model, our method addresses the inherent instability often encountered in TTS systems, especially those dealing with non-diacriticized scripts like Hebrew. Utilizing HuBERT codes, our model generates discrete representations that are optimized for TTS tasks, thereby reducing the dependency on diacritic-based text processing. This advancement not only simplifies the language modeling process but also improves the robustness and shows controllability of the speech output due to disentenglement properties of the semantic units. The inclusion of a speaker embedding in the vocoder further aids in capturing the unique vocal characteristics of the speaker, contributing to the naturalness of the synthesized speech. Our experimental results demonstrate that this approach not only maintains high performance in Hebrew but also shows adaptability to English, underscoring its effectiveness in enhancing stability in TTS systems universally. Our method, named LOTHM (Language of The Hebrew Man), outperforms existing methods in terms of stability while achieving naturalness and speaker similarity on par with previous methods, making it a compelling choice for future speech synthesis applications. Samples can be found in our page this http URL .</p></details>
   </div>
 </article>
-<article class="publication">
+<article class="publication" data-selected-publication>
   <div class="publication-content"><h3 class="publication-title">Joint Audio and Symbolic Conditioning for Temporally Controlled Text-to-Music Generation</h3>
     <p class="publication-keywords"><span>Keywords</span> Text-to-music generation · Audio-symbolic conditioning · Temporal control</p>
     <p class="publication-meta"><strong>Authors:</strong> <span class="publication-author">Or Tal</span>*, Alon Ziv*, Itai Gat, Felix Kreuk, Yossi Adi<br><strong>Venue:</strong> ISMIR 2024 · Equal contribution</p>
@@ -236,5 +241,5 @@
         async src="https://gc.zgo.at/count.js"></script>
 <script src="analytics.js"></script>
 <script src="navigation.js"></script>
-<script src="publications.js"></script>
+<script src="publications.js?v=publications-view"></script>
 </body></html>
